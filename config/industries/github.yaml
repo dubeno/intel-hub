@@ -1,0 +1,10 @@
+slug: github
+name: GitHub
+enabled: true
+icon: ""
+queries: []
+sources:
+  - type: github
+    name: vllm
+    premium: true
+    url: https://github.com/vllm-project/vllm

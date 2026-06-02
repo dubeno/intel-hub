@@ -1,0 +1,47 @@
+slug: ai
+name: 人工智能
+enabled: true
+icon: 🤖
+queries:
+  - name: AI 大模型
+    keywords:
+      - 大模型
+      - LLM
+      - GPT
+      - Claude
+      - 开源模型
+      - AI agent
+      - FDE
+sources:
+  - type: baai
+    premium: true
+  - type: aibot
+    premium: true
+  - type: hf
+    premium: true
+  - type: duck
+    premium: false
+  - type: google
+    premium: false
+  - type: rss
+    name: 黑客新闻
+    premium: false
+    url: https://hnrss.org/frontpage
+  - type: trafilatura
+    name: Zstack
+    premium: false
+    url: https://www.zstack.io/recentnews/
+  - type: 36kr
+    premium: false
+  - type: zhihu
+    premium: false
+  - type: v2ex
+    premium: false
+  - type: wallstreetcn
+    premium: false
+  - type: wallstreetcn-news
+    premium: false
+  - type: rss
+    name: vLLM
+    premium: false
+    url: https://vllm.ai/blog/rss.xml

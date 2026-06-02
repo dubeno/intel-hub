@@ -1,0 +1,43 @@
+# 信号分类规则
+signals:
+  red:
+    label: "竞对动态"
+    emoji: "🔴"
+    keywords: ["收购", "并购", "融资", "IPO", "上市", "发布", "M&A", "收购", "投资", "估值", "轮次"]
+  green:
+    label: "机会"
+    emoji: "🟢"
+    keywords: ["合作", "招标", "采购", "招标", "投标", "需求", "签约", "中标", "入围"]
+  blue:
+    label: "政策"
+    emoji: "🔵"
+    keywords: ["政策", "法规", "监管", "补贴", "标准", "合规", "国务院", "工信部", "管理办法"]
+  yellow:
+    label: "趋势"
+    emoji: "🟡"
+    keywords: []
+
+# 推送配置
+push:
+  feishu:
+    enabled: false
+    webhook: ""
+  dingtalk:
+    enabled: false
+    webhook: ""
+
+# 调度配置
+schedule:
+  crawl: "0 8 * * 1-5"
+  analyze: "30 8 * * 1-5"
+  report: "0 9 * * 1-5"
+
+# SerpAPI 配置（Google 搜索，支持 site: 垂直搜索）
+serpApiKey: "9bd88ef26952741301aed09a491df34f7abb4396be2690ee1eef181ae469f2f8"
+
+# 模型配置
+model:
+  provider: "openai-compatible"
+  baseUrl: "https://token-plan-cn.xiaomimimo.com/v1"
+  apiKey: "tp-ciwubtw5r2ii88ttumovkg157h8b48ld1se93q6fsb5ewq4s"
+  modelId: "mimo-v2.5-pro"

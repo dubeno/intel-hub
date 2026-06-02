@@ -1,0 +1,34 @@
+slug: ai-芯片
+name: AI 芯片
+enabled: true
+icon: ""
+queries:
+  - name: AI 芯片动态
+    keywords:
+      - 供应链
+      - 存储
+      - 股市行情
+      - 地缘政治
+      - 封装
+      - 创业
+      - 融资
+      - 风险
+      - 友商
+      - 合作
+      - 订单
+sources:
+  - type: 36kr
+    premium: false
+  - type: wallstreetcn
+    premium: false
+  - type: wallstreetcn-news
+    premium: false
+  - type: zhihu
+    premium: false
+  - type: google
+    name: AI芯片Google
+    query: "AI芯片 半导体 芯片算力 GPU"
+    timeFilter: "qdr:w"
+    premium: true
+  - type: v2ex
+    premium: false

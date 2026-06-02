@@ -1,0 +1,7 @@
+# 知乎博主订阅列表
+# slug: URL 中的用户标识，如 wang-xiao-wei-64-66
+# name: 显示名称
+subscriptions:
+  - slug: wang-xiao-wei-64-66
+    name: 王小伟
+    enabled: true

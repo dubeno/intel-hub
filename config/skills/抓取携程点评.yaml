@@ -1,0 +1,9 @@
+slug: 抓取携程点评
+name: 抓取携程点评
+icon: ""
+enabled: true
+systemPrompt: |-
+  抓取携程点评，使用playwriter broswer use:
+  https://hotels.ctrip.com/hotels/603249.html
+toolTypes:
+  - scrape

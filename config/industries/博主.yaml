@@ -1,0 +1,18 @@
+slug: 博主
+name: 博主
+enabled: true
+icon: ""
+queries: []
+sources:
+  - type: rss
+    name: 翁丽莲
+    premium: false
+    url: https://lilianweng.github.io/index.xml
+  - type: rss
+    name: 西蒙威尔逊
+    premium: false
+    url: https://simonwillison.net/atom/everything/
+  - type: rss
+    name: 王俊
+    url: https://www.wangjun.dev/feed.xml
+    premium: false
