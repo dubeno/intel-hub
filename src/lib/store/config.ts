@@ -85,6 +85,11 @@ export function loadConfig(): IntelConfig {
       apiKey: "",
       modelId: "gpt-4o-mini",
       ...parsed.model,
+      apiKey:
+        parsed.model?.apiKey ||
+        process.env.MODEL_API_KEY ||
+        process.env.OPENAI_API_KEY ||
+        "",
     },
     serpApiKey: parsed.serpApiKey || process.env.SERPAPI_KEY || "",
   };

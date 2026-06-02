@@ -3,3 +3,6 @@ node_modules
 dist
 data
 *.tsbuildinfo
+
+# 含 API Key，勿提交
+config/intel.yaml
