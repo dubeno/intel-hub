@@ -45,3 +45,7 @@ sources:
     name: vLLM
     premium: false
     url: https://vllm.ai/blog/rss.xml
+  - type: rss
+    name: juicefs.com
+    url: https://juicefs.com/zh-cn/blog/latest/feed/
+    premium: false

@@ -12,6 +12,48 @@ export interface ScrapeSelectors {
   snippet: string;
 }
 
+function resolveLink(href: string, pageUrl: string): string {
+  if (!href) return "";
+  if (href.startsWith("http")) return href;
+  try {
+    return new URL(href, pageUrl).href;
+  } catch {
+    return "";
+  }
+}
+
+/** 从已有 HTML 按 selectors 提取列表（供 listpage / profile 复用） */
+export function extractBySelectors(
+  html: string,
+  pageUrl: string,
+  selectors: ScrapeSelectors,
+  maxItems = 15,
+): CrawlItem[] {
+  const $ = load(html);
+  const items: CrawlItem[] = [];
+
+  $(selectors.item).each((_, el) => {
+    if (items.length >= maxItems) return;
+    const $el = $(el);
+    const titleSel = selectors.title || "a";
+    const linkSel = selectors.link || "a";
+    const title =
+      $el.find(titleSel).first().text().trim() ||
+      $el.find("h3, h4, .title").first().text().trim();
+    const linkEl = $el.find(linkSel).first();
+    let link = linkEl.attr("href")?.trim() ?? "";
+    if (!link && linkSel === "a") link = $el.find("a").first().attr("href")?.trim() ?? "";
+    link = resolveLink(link, pageUrl);
+    const snippet = selectors.snippet ? $el.find(selectors.snippet).first().text().trim() : "";
+
+    if (title && link) {
+      items.push({ title, url: link, text: snippet || title });
+    }
+  });
+
+  return items.slice(0, maxItems);
+}
+
 export async function crawlBySelectors(
   pageUrl: string,
   selectors: ScrapeSelectors,
@@ -25,28 +67,7 @@ export async function crawlBySelectors(
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) return [];
-    const $ = load(await res.text());
-
-    const items: CrawlItem[] = [];
-    $(selectors.item).each((_, el) => {
-      const $el = $(el);
-      const title = $el.find(selectors.title).first().text().trim();
-      let link = $el.find(selectors.link).first().attr("href")?.trim() ?? "";
-      const snippet = $el.find(selectors.snippet).first().text().trim();
-
-      if (link && !link.startsWith("http")) {
-        try {
-          const base = new URL(pageUrl);
-          link = new URL(link, base.origin).href;
-        } catch {
-          // ignore malformed URLs
-        }
-      }
-      if (title && link) {
-        items.push({ title, url: link, text: snippet || title });
-      }
-    });
-    return items.slice(0, maxItems);
+    return extractBySelectors(await res.text(), pageUrl, selectors, maxItems);
   } catch {
     return [];
   }

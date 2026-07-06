@@ -28,11 +28,10 @@ push:
     enabled: false
     webhook: ""
 
-# 调度配置（cron 表达式，工作日 8:00 抓取 / 8:30 分析 / 9:00 报告）
+# 调度配置（cron 表达式，工作日 8:00 抓取 / 8:30 分析）
 schedule:
   crawl: "0 8 * * 1-5"
   analyze: "30 8 * * 1-5"
-  report: "0 9 * * 1-5"
 
 # SerpAPI（Google 搜索）；也可用环境变量 SERPAPI_KEY
 serpApiKey: ""

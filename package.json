@@ -9,8 +9,8 @@
     "start": "next start -p 4321",
     "lint": "eslint",
     "electron:dev": "electron .",
-    "electron:build": "next build && electron-builder --dir",
-    "electron:dist": "next build && electron-builder --win"
+    "electron:build": "next build && node scripts/prepare-electron.mjs && electron-builder --dir",
+    "electron:dist": "next build && node scripts/prepare-electron.mjs && electron-builder --win"
   },
   "dependencies": {
     "@mariozechner/pi-agent-core": "file:../ref/pi-mono/packages/agent",
@@ -45,6 +45,8 @@
   "build": {
     "appId": "com.intel-hub.app",
     "productName": "Intel Hub",
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
     "directories": {
       "output": "dist"
     },
@@ -69,7 +71,6 @@
     ],
     "win": {
       "target": "nsis",
-      "icon": "public/favicon.ico",
       "signAndEditExecutable": false,
       "forceCodeSigning": false
     },

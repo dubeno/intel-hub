@@ -1,0 +1,36 @@
+newsnowBaseUrl: https://newsnow.busiyi.world
+sources:
+  - id: weibo
+    provider: newsnow
+  - id: zhihu
+    provider: newsnow
+  - id: bilibili-hot-search
+    provider: newsnow
+  - id: toutiao
+    provider: newsnow
+  - id: thepaper
+    provider: newsnow
+  - id: cls-telegraph
+    provider: newsnow
+  - id: wallstreetcn-quick
+    provider: newsnow
+  - id: jin10
+    provider: newsnow
+  - id: 36kr-quick
+    provider: newsnow
+  - id: v2ex-share
+    provider: newsnow
+  - id: hackernews
+    provider: newsnow
+  - id: github-trending-today
+    provider: newsnow
+  - id: ithome
+    provider: newsnow
+  - id: juejin
+    provider: newsnow
+  - id: chongbuluo-hot
+    provider: newsnow
+  - id: baidu
+    provider: self
+  - id: tieba
+    provider: newsnow

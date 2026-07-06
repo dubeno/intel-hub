@@ -43,7 +43,11 @@ export function buildTool(type: string, params: Record<string, unknown>): AgentT
 
 /** 从 AgentTool 执行结果中提取 CrawlItem[] */
 export function extractCrawlItems(result: { details?: unknown }): CrawlItem[] {
-  if (Array.isArray(result.details)) return result.details as CrawlItem[];
+  const d = result.details;
+  if (Array.isArray(d)) return d as CrawlItem[];
+  if (d && typeof d === "object" && Array.isArray((d as { items?: unknown }).items)) {
+    return (d as { items: CrawlItem[] }).items;
+  }
   return [];
 }
 

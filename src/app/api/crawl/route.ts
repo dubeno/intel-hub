@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { crawlIndustrySources } from "@/lib/crawlers";
+import { filterCrawlItems } from "@/lib/crawlers/filter-items";
 import { ingestAlerts } from "@/lib/store/alerts";
 import { classifySignal } from "@/lib/analyzer/signals";
 import { listIndustries } from "@/lib/store/industries";
 import { loadConfig } from "@/lib/store/config";
+import { loadContentFilters } from "@/lib/store/content-filters";
 
 export async function POST(req: Request) {
   try {
@@ -18,7 +20,9 @@ export async function POST(req: Request) {
 
     let totalIngested = 0;
     let totalSkipped = 0;
+    let totalFiltered = 0;
     const industryCounts: Record<string, number> = {};
+    const filters = loadContentFilters();
 
     for (const industry of industries) {
       const config = loadConfig();
@@ -27,7 +31,10 @@ export async function POST(req: Request) {
         limitPerSource: limit,
       });
 
-      const classified = result.items.map((item) => ({
+      const { items: filteredItems, removed } = filterCrawlItems(result.items, filters);
+      totalFiltered += removed;
+
+      const classified = filteredItems.map((item) => ({
         title: item.title,
         url: item.url,
         snippet: item.text,
@@ -43,7 +50,13 @@ export async function POST(req: Request) {
       industryCounts[industry.slug] = ingested;
     }
 
-    return NextResponse.json({ ok: true, ingested: totalIngested, skipped: totalSkipped, industries: industryCounts });
+    return NextResponse.json({
+      ok: true,
+      ingested: totalIngested,
+      skipped: totalSkipped,
+      filtered: totalFiltered,
+      industries: industryCounts,
+    });
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     return NextResponse.json({ ok: false, error: msg }, { status: 500 });

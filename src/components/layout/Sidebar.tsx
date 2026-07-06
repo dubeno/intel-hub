@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Radar, FileText, Settings } from "lucide-react";
+import { LayoutDashboard, Radar, Settings } from "lucide-react";
 
 const navItems = [
-  { href: "/dashboard", label: "仪表盘", icon: LayoutDashboard },
+  { href: "/dashboard", label: "热榜", icon: LayoutDashboard },
   { href: "/intelligence", label: "情报中心", icon: Radar },
-  { href: "/reports", label: "历史报告", icon: FileText },
   { href: "/settings", label: "设置", icon: Settings },
 ];
 

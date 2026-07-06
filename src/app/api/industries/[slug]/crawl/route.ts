@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { getIndustry } from "@/lib/store/industries";
 import { crawlIndustrySources } from "@/lib/crawlers";
+import { filterCrawlItems } from "@/lib/crawlers/filter-items";
 import { ingestAlerts } from "@/lib/store/alerts";
 import { classifySignal } from "@/lib/analyzer/signals";
 import { loadConfig } from "@/lib/store/config";
+import { loadContentFilters } from "@/lib/store/content-filters";
 
 export async function POST(_req: Request, { params }: { params: Promise<{ slug: string }> }) {
   try {
@@ -19,7 +21,10 @@ export async function POST(_req: Request, { params }: { params: Promise<{ slug: 
       limitPerSource: 10,
     });
 
-    const classified = result.items.map((item) => ({
+    const filters = loadContentFilters();
+    const { items: filteredItems, removed } = filterCrawlItems(result.items, filters);
+
+    const classified = filteredItems.map((item) => ({
       title: item.title,
       url: item.url,
       snippet: item.text,
@@ -35,6 +40,7 @@ export async function POST(_req: Request, { params }: { params: Promise<{ slug: 
       ok: true,
       ingested,
       skipped,
+      filtered: removed,
       total: result.items.length,
       errors: result.errors,
     });

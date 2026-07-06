@@ -22,7 +22,6 @@ export interface DashboardData {
     industries: number;
   };
   industries: IndustryStats[];
-  premiumAlerts: IntelAlert[];
 }
 
 export async function GET() {
@@ -59,9 +58,6 @@ export async function GET() {
       };
     });
 
-    // Premium alerts (top 20)
-    const premiumAlerts = allAlerts.filter((a) => a.premium).slice(0, 20);
-
     const data: DashboardData = {
       global: {
         total: allAlerts.length,
@@ -70,7 +66,6 @@ export async function GET() {
         industries: industries.length,
       },
       industries: industryStats,
-      premiumAlerts,
     };
 
     return NextResponse.json({ ok: true, ...data });

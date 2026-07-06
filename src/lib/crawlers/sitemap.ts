@@ -3,12 +3,66 @@ import "server-only";
 import { load } from "cheerio";
 import { Type } from "@sinclair/typebox";
 import type { AgentTool } from "@mariozechner/pi-agent-core";
+import { isPathLikeTitle } from "../filters";
 import type { CrawlItem } from "./types";
 
 interface SitemapEntry {
   url: string;
   lastmod: string;
   title: string;
+}
+
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
+
+function normalizeDate(iso: string): string {
+  return iso.slice(0, 10);
+}
+
+function cleanPageTitle(raw: string): string {
+  return raw
+    .replace(/_[_-]?中国政府网.*$/i, "")
+    .replace(/\s*[-|—]\s*中国政府网.*$/i, "")
+    .replace(/\s*[-|—]\s*国务院.*$/i, "")
+    .trim();
+}
+
+async function fetchPageMeta(url: string): Promise<{ title: string; snippet: string } | null> {
+  try {
+    const res = await fetch(url, {
+      headers: { "User-Agent": UA },
+      signal: AbortSignal.timeout(12_000),
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const $ = load(html);
+    const og = $('meta[property="og:title"]').attr("content")?.trim();
+    const docTitle = $("title").first().text().trim();
+    const h1 = $("h1").first().text().trim();
+    const title = cleanPageTitle(og || h1 || docTitle || "");
+    if (!title || isPathLikeTitle(title)) return null;
+    const snippet =
+      $('meta[name="description"]').attr("content")?.trim() ||
+      $('meta[property="og:description"]').attr("content")?.trim() ||
+      "";
+    return { title, snippet };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchPageMetaBatch(urls: string[]): Promise<Map<string, { title: string; snippet: string }>> {
+  const map = new Map<string, { title: string; snippet: string }>();
+  const BATCH = 5;
+  for (let i = 0; i < urls.length; i += BATCH) {
+    const batch = urls.slice(i, i + BATCH);
+    await Promise.allSettled(
+      batch.map(async (url) => {
+        const meta = await fetchPageMeta(url);
+        if (meta) map.set(url, meta);
+      }),
+    );
+  }
+  return map;
 }
 
 /**
@@ -56,12 +110,14 @@ async function fetchSitemap(
     const xml = await res.text();
     const { entries, sitemaps } = parseSitemap(xml);
 
-    // Filter by date if since is provided
+    // Filter by date if since is provided (strict: must have lastmod on/after since)
     let filtered = entries;
     if (opts.since) {
-      filtered = entries.filter((e) => !e.lastmod || e.lastmod >= opts.since!);
+      const since = normalizeDate(opts.since);
+      filtered = entries.filter((e) => e.lastmod && normalizeDate(e.lastmod) >= since);
     }
 
+    filtered.sort((a, b) => (b.lastmod || "").localeCompare(a.lastmod || ""));
     const result = filtered.slice(0, opts.maxEntries);
 
     // Recurse into nested sitemaps if we need more entries
@@ -155,25 +211,26 @@ export async function crawlSitemap(
 
   if (entries.length === 0) return [];
 
-  // Optionally extract content from pages
-  if (opts.extractContent) {
-    const BATCH = 5;
-    const contents = new Map<string, string>();
-    const urls = entries.map((e) => e.url).filter(Boolean);
+  const needsTitle = entries.filter((e) => !e.title || isPathLikeTitle(e.title));
+  const titleMeta = await fetchPageMetaBatch(needsTitle.map((e) => e.url));
 
+  // Optionally extract full content from pages
+  const contents = new Map<string, string>();
+  if (opts.extractContent) {
+    const urls = entries.map((e) => e.url).filter(Boolean);
+    const BATCH = 5;
     for (let i = 0; i < Math.min(urls.length, maxEntries); i += BATCH) {
       const batch = urls.slice(i, i + BATCH);
-      const results = await Promise.allSettled(
+      await Promise.allSettled(
         batch.map(async (url) => {
           try {
             const res = await fetch(url, {
-              headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" },
+              headers: { "User-Agent": UA },
               signal: AbortSignal.timeout(10_000),
             });
             if (!res.ok) return;
             const html = await res.text();
             const $ = load(html);
-            // Remove noise
             ["script", "style", "nav", "header", "footer", "aside"].forEach((s) => $(s).remove());
             for (const sel of ["article", '[role="main"]', ".content", "main"]) {
               const text = $(sel).first().text().trim().replace(/\s+/g, " ");
@@ -189,21 +246,29 @@ export async function crawlSitemap(
           }
         }),
       );
-      void results;
     }
-
-    return entries.map((e) => ({
-      title: e.title || new URL(e.url).pathname.slice(0, 80),
-      url: e.url,
-      text: contents.get(e.url) || e.lastmod ? `更新: ${e.lastmod}` : "",
-    }));
   }
 
-  return entries.map((e) => ({
-    title: e.title || new URL(e.url).pathname.slice(0, 80),
-    url: e.url,
-    text: e.lastmod ? `更新: ${e.lastmod}` : e.url,
-  }));
+  const items: CrawlItem[] = [];
+  for (const e of entries) {
+    const meta = titleMeta.get(e.url);
+    const title = meta?.title || (e.title && !isPathLikeTitle(e.title) ? e.title : "");
+    if (!title || isPathLikeTitle(title)) continue;
+
+    const textParts = [
+      meta?.snippet,
+      contents.get(e.url),
+      e.lastmod ? `更新: ${e.lastmod}` : "",
+    ].filter(Boolean);
+
+    items.push({
+      title,
+      url: e.url,
+      text: textParts.join(" | ") || title,
+    });
+  }
+
+  return items.slice(0, maxEntries);
 }
 
 // ─── AgentTool ───

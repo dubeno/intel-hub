@@ -1,5 +1,5 @@
 slug: 博主
-name: 博主
+name: AI博主
 enabled: true
 icon: ""
 queries: []
@@ -14,5 +14,461 @@ sources:
     url: https://simonwillison.net/atom/everything/
   - type: rss
     name: 王俊
-    url: https://www.wangjun.dev/feed.xml
     premium: false
+    url: https://www.wangjun.dev/feed.xml
+  - type: rss
+    name: ei.chat
+    premium: false
+    url: https://www.lei.chat/posts/index.xml
+  - type: rss
+    name: AI-TechPark
+    premium: false
+    url: https://ai-techpark.com/feed
+  - type: rss
+    name: AI Accelerator Institute | Future of Artificial Intelligence
+    premium: false
+    url: https://aiacceleratorinstitute.com/rss/
+  - type: rss
+    name: ΑΙhub
+    premium: false
+    url: https://aihub.org/feed?cat=-473
+  - type: rss
+    name: AI Weirdness
+    premium: false
+    url: https://www.aiweirdness.com/rss/
+  - type: rss
+    name: AWS Machine Learning Blog
+    premium: false
+    url: https://aws.amazon.com/blogs/machine-learning/feed
+  - type: rss
+    name: Amazon Science Homepage
+    premium: false
+    url: https://www.amazon.science/index.rss
+  - type: rss
+    name: Anaconda Blog
+    premium: false
+    url: https://www.anaconda.com/blog/feed
+  - type: rss
+    name: Analytics India Magazine
+    premium: false
+    url: https://analyticsindiamag.com/feed/
+  - type: rss
+    name: Ars Technica
+    premium: false
+    url: https://feeds.arstechnica.com/arstechnica/index
+  - type: rss
+    name: AI News
+    premium: false
+    url: https://www.artificialintelligence-news.com/feed/rss/
+  - type: rss
+    name: stat.ML updates on arXiv.org
+    premium: false
+    url: https://arxiv.org/rss/stat.ML
+  - type: rss
+    name: cs.CL updates on arXiv.org
+    premium: false
+    url: https://arxiv.org/rss/cs.CL
+  - type: rss
+    name: cs.CV updates on arXiv.org
+    premium: false
+    url: https://arxiv.org/rss/cs.CV
+  - type: rss
+    name: cs.LG updates on arXiv.org
+    premium: false
+    url: https://arxiv.org/rss/cs.LG
+  - type: rss
+    name: AssemblyAI Blog
+    premium: false
+    url: https://www.assemblyai.com/blog/rss/
+  - type: rss
+    name: Benzinga
+    premium: false
+    url: https://www.benzinga.com/feed
+  - type: rss
+    name: ML@B Blog
+    premium: false
+    url: https://ml.berkeley.edu/blog/rss.xml
+  - type: rss
+    name: The Berkeley Artificial Intelligence Research Blog
+    premium: false
+    url: https://bair.berkeley.edu/blog/feed.xml
+  - type: rss
+    name: Python Insider
+    premium: false
+    url: https://feeds.feedburner.com/PythonInsider
+  - type: rss
+    name: Nicholas Carlini
+    premium: false
+    url: https://nicholas.carlini.com/writing/feed.xml
+  - type: rss
+    name: Machine Learning Blog | ML@CMU | Carnegie Mellon University
+    premium: false
+    url: https://blog.ml.cmu.edu/feed
+  - type: rss
+    name: Crunchbase News
+    premium: false
+    url: https://news.crunchbase.com/feed
+  - type: rss
+    name: DagsHub Blog
+    premium: false
+    url: https://dagshub.com/blog/rss/
+  - type: rss
+    name: Dataconomy
+    premium: false
+    url: https://dataconomy.com/feed
+  - type: rss
+    name: Datafloq
+    premium: false
+    url: https://datafloq.com/feed/?post_type=post
+  - type: rss
+    name: Datanami
+    premium: false
+    url: https://www.datanami.com/feed/
+  - type: rss
+    name: Blog Archives • David Stutz
+    premium: false
+    url: https://davidstutz.de/category/blog/feed
+  - type: rss
+    name: Deep & Shallow
+    premium: false
+    url: https://deep-and-shallow.com/feed
+  - type: rss
+    name: Deephaven Blog
+    premium: false
+    url: https://deephaven.io/blog/rss.xml
+  - type: rss
+    name: Latest Post
+    premium: false
+    url: https://deepmind.com/blog/feed/basic/
+  - type: rss
+    name: DEV Community
+    premium: false
+    url: https://dev.to/feed
+  - type: rss
+    name: Digital Journal
+    premium: false
+    url: https://www.digitaljournal.com/feed
+  - type: rss
+    name: Distill
+    premium: false
+    url: https://distill.pub/rss.xml
+  - type: rss
+    name: Elastic Blog - Elasticsearch, Kibana, and ELK Stack
+    premium: false
+    url: https://www.elastic.co/blog/feed
+  - type: rss
+    name: Explosion
+    premium: false
+    url: https://explosion.ai/feed
+  - type: rss
+    name: fast.ai
+    premium: false
+    url: https://www.fast.ai/index.xml
+  - type: rss
+    name: Data Archives | Future
+    premium: false
+    url: https://future.com/category/data/feed
+  - type: rss
+    name: Google AI Blog
+    premium: false
+    url: http://googleaiblog.blogspot.com/atom.xml
+  - type: rss
+    name: Gradient Flow
+    premium: false
+    url: https://gradientflow.com/feed/
+  - type: rss
+    name: Hacker Noon - ai
+    premium: false
+    url: https://hackernoon.com/tagged/ai/feed
+  - type: rss
+    name: HealthTech Magazine
+    premium: false
+    url: https://feeds.feedburner.com/HealthTechMagazine
+  - type: rss
+    name: Hugging Face - Blog
+    premium: false
+    url: https://huggingface.co/blog/feed.xml
+  - type: rss
+    name: Chip Huyen
+    premium: false
+    url: https://huyenchip.com/feed
+  - type: rss
+    name: IEEE Spectrum
+    premium: false
+    url: https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss
+  - type: rss
+    name: InfoQ - AI, ML & Data Engineering
+    premium: false
+    url: https://feed.infoq.com/ai-ml-data-eng/
+  - type: rss
+    name: InfoWorld Analytics
+    premium: false
+    url: https://www.infoworld.com/category/analytics/index.rss
+  - type: rss
+    name: InfoWorld Machine Learning
+    premium: false
+    url: https://www.infoworld.com/category/machine-learning/index.rss
+  - type: rss
+    name: insideBIGDATA
+    premium: false
+    url: https://insidebigdata.com/feed
+  - type: rss
+    name: Blog – Machine Intelligence Research Institute
+    premium: false
+    url: http://feeds.feedburner.com/miriblog
+  - type: rss
+    name: Import AI
+    premium: false
+    url: https://jack-clark.net/feed
+  - type: rss
+    name: JMLR
+    premium: false
+    url: https://www.jmlr.org/jmlr.xml
+  - type: rss
+    name: KDnuggets
+    premium: false
+    url: https://www.kdnuggets.com/feed
+  - type: rss
+    name: Lambda Blog
+    premium: false
+    url: https://lambdalabs.com/blog/rss/
+  - type: rss
+    name: Last Week in AI
+    premium: false
+    url: https://lastweekin.ai/feed
+  - type: rss
+    name: Blog – Machine Learning Mastery
+    premium: false
+    url: https://machinelearningmastery.com/blog/feed
+  - type: rss
+    name: MarkTechPost
+    premium: false
+    url: https://www.marktechpost.com/feed
+  - type: rss
+    name: Stories by Samuele Mazzanti on Medium
+    premium: false
+    url: https://medium.com/feed/@mazzanti.sam
+  - type: rss
+    name: MLearning.ai - Medium
+    premium: false
+    url: https://medium.com/feed/mlearning-ai
+  - type: rss
+    name: Microsoft Research
+    premium: false
+    url: https://www.microsoft.com/en-us/research/feed/
+  - type: rss
+    name: Max Woolf's Blog
+    premium: false
+    url: https://minimaxir.com/post/index.xml
+  - type: rss
+    name: MIT News - Machine learning
+    premium: false
+    url: https://news.mit.edu/topic/mitmachine-learning-rss.xml
+  - type: rss
+    name: AI & Machine Learning Blog
+    premium: false
+    url: https://nanonets.com/blog/rss/
+  - type: rss
+    name: "Machine learning : nature.com subject feeds"
+    premium: false
+    url: https://www.nature.com/subjects/machine-learning.rss
+  - type: rss
+    name: Blog – neptune.ai
+    premium: false
+    url: https://neptune.ai/blog/feed
+  - type: rss
+    name: New Scientist - Technology
+    premium: false
+    url: https://www.newscientist.com/subject/technology/feed/
+  - type: rss
+    name: NVIDIA Technical Blog
+    premium: false
+    url: https://developer.nvidia.com/blog/feed
+  - type: rss
+    name: OpenAI
+    premium: false
+    url: https://openai.com/blog/rss/
+  - type: rss
+    name: Artificial Intelligence News – Packt Hub
+    premium: false
+    url: https://hub.packtpub.com/category/data/artificial-intelligence/feed
+  - type: rss
+    name: Paperspace Blog
+    premium: false
+    url: https://blog.paperspace.com/rss/
+  - type: rss
+    name: Machine Learning & Big Data Blog – BMC Software | Blogs
+    premium: false
+    url: https://www.bmc.com/blogs/categories/machine-learning-big-data/feed
+  - type: rss
+    name: Product Hunt — The best new products, every day
+    premium: false
+    url: https://www.producthunt.com/feed
+  - type: rss
+    name: PyImageSearch
+    premium: false
+    url: https://pyimagesearch.com/blog/feed
+  - type: rss
+    name: Newest Python PEPs
+    premium: false
+    url: https://www.python.org/dev/peps/peps.rss
+  - type: rss
+    name: Quanta Magazine
+    premium: false
+    url: https://api.quantamagazine.org/feed
+  - type: rss
+    name: R-bloggers
+    premium: false
+    url: https://feeds.feedburner.com/RBloggers
+  - type: rss
+    name: Radiant Earth Foundation
+    premium: false
+    url: https://www.radiant.earth/feed/
+  - type: rss
+    name: Replicate Blog
+    premium: false
+    url: https://replicate.com/blog/rss
+  - type: rss
+    name: Rest of World -
+    premium: false
+    url: https://restofworld.org/feed/latest/
+  - type: rss
+    name: Technology | Reuters News Agency
+    premium: false
+    url: https://www.reutersagency.com/feed/?best-topics=tech
+  - type: rss
+    name: Sebastian Ruder
+    premium: false
+    url: https://ruder.io/rss/index.rss
+  - type: rss
+    name: Neural Interfaces News -- ScienceDaily
+    premium: false
+    url: https://www.sciencedaily.com/rss/computers_math/neural_interfaces.xml
+  - type: rss
+    name: Robotics Research News -- ScienceDaily
+    premium: false
+    url: https://www.sciencedaily.com/rss/computers_math/robotics.xml
+  - type: rss
+    name: Artificial Intelligence News -- ScienceDaily
+    premium: false
+    url: https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml
+  - type: rss
+    name: "Scientific American Content: Global"
+    premium: false
+    url: http://rss.sciam.com/ScientificAmerican-Global
+  - type: rss
+    name: AI – SiliconANGLE
+    premium: false
+    url: https://siliconangle.com/category/ai/feed
+  - type: rss
+    name: Big Data – SiliconANGLE
+    premium: false
+    url: https://siliconangle.com/category/big-data/feed
+  - type: rss
+    name: Blog - Stability.Ai
+    premium: false
+    url: https://stability.ai/blog?format=rss
+  - type: rss
+    name: The Stanford AI Lab Blog
+    premium: false
+    url: http://ai.stanford.edu/blog/feed.xml
+  - type: rss
+    name: Stanford HAI
+    premium: false
+    url: https://hai.stanford.edu/rss.xml
+  - type: rss
+    name: Synced
+    premium: false
+    url: https://syncedreview.com/feed
+  - type: rss
+    name: Deep Tech - Tech.eu
+    premium: false
+    url: https://tech.eu/category/deep-tech/feed
+  - type: rss
+    name: Robotics - Tech.eu
+    premium: false
+    url: https://tech.eu/category/robotics/feed
+  - type: rss
+    name: TechCrunch
+    premium: false
+    url: https://techcrunch.com/feed/
+  - type: rss
+    name: Computing – MIT Technology Review
+    premium: false
+    url: https://www.technologyreview.com/c/computing/rss/
+  - type: rss
+    name: Artificial Intelligence on TechRepublic
+    premium: false
+    url: https://www.techrepublic.com/rssfeeds/topic/artificial-intelligence/
+  - type: rss
+    name: Tech Xplore - News on Artificial Intelligence and Machine Learning
+    premium: false
+    url: https://techxplore.com/rss-feed/machine-learning-ai-news/
+  - type: rss
+    name: News on Artificial Intelligence and Machine Learning
+    premium: false
+    url: https://phys.org/rss-feed/technology-news/machine-learning-ai/
+  - type: rss
+    name: THE DECODER
+    premium: false
+    url: https://the-decoder.com/feed/
+  - type: rss
+    name: AI Summer
+    premium: false
+    url: https://theaisummer.com/feed.xml
+  - type: rss
+    name: The Gradient
+    premium: false
+    url: https://thegradient.pub/rss/
+  - type: rss
+    name: Artificial intelligence (AI) | The Guardian
+    premium: false
+    url: https://www.theguardian.com/technology/artificialintelligenceai/rss
+  - type: rss
+    name: Neural - The Next Web
+    premium: false
+    url: https://thenextweb.com/neural/feed
+  - type: rss
+    name: "The Register - Software: AI + ML"
+    premium: false
+    url: https://www.theregister.com/software/ai_ml/headlines.atom
+  - type: rss
+    name: The Verge - All Posts
+    premium: false
+    url: https://www.theverge.com/rss/index.xml
+  - type: rss
+    name: Towards AI - Medium
+    premium: false
+    url: https://pub.towardsai.net/feed
+  - type: rss
+    name: Towards Data Science - Medium
+    premium: false
+    url: https://towardsdatascience.com/feed
+  - type: rss
+    name: AI – Uber Engineering Blog
+    premium: false
+    url: https://eng.uber.com/category/articles/ai/feed
+  - type: rss
+    name: Unite.AI
+    premium: false
+    url: https://www.unite.ai/feed/
+  - type: rss
+    name: AI – VentureBeat
+    premium: false
+    url: https://venturebeat.com/category/ai/feed/
+  - type: rss
+    name: "Weights & Biases: Fully Connected"
+    premium: false
+    url: https://wandb.ai/fully-connected/rss.xml
+  - type: rss
+    name: The Artificial Intelligence Database
+    premium: false
+    url: https://www.wired.com/feed/category/artificial-intelligence/rss
+  - type: rss
+    name: Latest topics for ZDNet in Artificial-Intelligence
+    premium: false
+    url: https://www.zdnet.com/topic/artificial-intelligence/rss.xml
+  - type: rss
+    name: Latest topics for ZDNet in Big-Data
+    premium: false
+    url: https://www.zdnet.com/topic/big-data/rss.xml

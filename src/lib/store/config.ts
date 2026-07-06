@@ -25,7 +25,6 @@ export interface PushConfig {
 export interface ScheduleConfig {
   crawl: string;
   analyze: string;
-  report: string;
 }
 
 export interface ModelConfig {
@@ -76,13 +75,11 @@ export function loadConfig(): IntelConfig {
     schedule: {
       crawl: "0 8 * * 1-5",
       analyze: "30 8 * * 1-5",
-      report: "0 9 * * 1-5",
       ...parsed.schedule,
     },
     model: {
       provider: "openai-compatible",
       baseUrl: "",
-      apiKey: "",
       modelId: "gpt-4o-mini",
       ...parsed.model,
       apiKey:
